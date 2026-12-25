@@ -1,11 +1,12 @@
 node
 {
+    //   /var/lib/jenkins/tools/hudson.tasks.Maven_MavenInstallation/Maven-3.10.3/bin
     def mavenHome=tool name : "Maven-3.10.3"
 	stage ("checkout")
 	
 	{
 	
-	git branch: 'main', url: 'https://github.com/kkdevopsb10/maven-webapplication-project-kkfunda.git'
+	git branch: 'main', url: 'https://github.com/rajkumarb10/maven-webapplication-project-kkfunda.git'
 	
 	}
 	stage ("compile")
