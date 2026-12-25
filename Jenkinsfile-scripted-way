@@ -1,0 +1,54 @@
+node
+{
+    ///var/lib/jenkins/tools/hudson.tasks.Maven_MavenInstallation/Maven-3.10.3/bin
+    def mavenHome=tool name : "Maven-3.10.3"
+	stage ("checkout")
+	
+	{
+	
+	git branch: 'main', url: 'https://github.com/kkdevopsb10/maven-webapplication-project-kkfunda.git'
+	
+	}
+	stage ("compile")
+	
+	{
+	
+	sh "${mavenHome}/bin/mvn compile"
+	
+	}
+	
+	stage ("build")
+	
+	{
+	
+	sh "${mavenHome}/bin/mvn clean package"
+	
+	}
+	
+	stage ("SQ report")
+	
+	{
+	
+	sh "${mavenHome}/bin/mvn sonar:sonar"
+	
+	}
+	
+	stage ("Deploy to Nexus")
+	
+	{
+	
+	sh "${mavenHome}/bin/mvn deploy"
+	
+	}
+	    stage('Deploy to Tomcat') 
+    {
+      
+      sh """
+
+      curl -u raj:password \
+--upload-file /var/lib/jenkins/workspace/AM-scripted-way-pl/target/maven-web-application.war \
+"http://15.207.111.174:8080/manager/text/deploy?path=/maven-web-application&update=true"
+          
+        """
+    }
+   
