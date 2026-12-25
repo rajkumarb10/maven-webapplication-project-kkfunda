@@ -1,6 +1,6 @@
 node
 {
-    ///var/lib/jenkins/tools/hudson.tasks.Maven_MavenInstallation/Maven-3.10.3/bin
+    //   /var/lib/jenkins/tools/hudson.tasks.Maven_MavenInstallation/Maven-3.10.3/bin
     def mavenHome=tool name : "Maven-3.10.3"
 	stage ("checkout")
 	
