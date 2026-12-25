@@ -46,7 +46,7 @@
 <body>
 
 <header>
-     <h1> WELCOME TO B10 KKDEVOPS</h1>     
+     <h1> WELCOME TO B10 KKDEVOPS AND SRE </h1>     
     <h3>Training | Development | Consulting</h3>
 </header>
 
