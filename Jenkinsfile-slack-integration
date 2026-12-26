@@ -8,8 +8,8 @@ node
 	
 	try 
 	{
+	notifyBuild('STARTED')
 	stage ("checkout")
-	
 	{
 	
 	git branch: 'main', url: 'https://github.com/rajkumarb10/maven-webapplication-project-kkfunda.git'
