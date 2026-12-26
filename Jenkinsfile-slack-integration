@@ -49,11 +49,10 @@ node
 
 	stage('Approval for Tomcat Deployment) {
 	
-	input( 
-		message: 'Do you want to deploy this build to Tomcat?,
-	
-		ok: 'Deploy'
-	)
+	input(
+    message: 'Do you want to deploy this build to Tomcat?',
+    ok: 'Deploy'
+)
 	}
 	    stage('Deploy to Tomcat') 
     {
