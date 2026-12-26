@@ -1,0 +1,107 @@
+pipeline {
+    agent any
+
+    tools {
+        maven "Maven-3.10.3"
+    }
+
+    stages {
+    	// First stage: Started notification
+        stage("Started Notification") {
+            steps {
+                script {
+                    notifyBuild('STARTED')
+                }
+            }
+        }
+        stage("Checkout") {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/rajkumarb10/maven-webapplication-project-kkfunda.git'
+            }
+        }
+
+        stage("COMPILE") {
+            steps {
+                sh "mvn compile"
+            }
+        }
+
+        stage("BUILD") {
+            steps {
+                sh "mvn clean package"
+            }
+        }
+
+        stage("SQ Report") {
+            steps {
+                sh "mvn sonar:sonar"
+            }
+        }
+
+        stage("Deploy into Nexus") {
+            steps {
+                sh "mvn clean deploy"
+            }
+        }
+
+        stage("Deploy into Tomcat") {
+            steps {
+                sh """
+                    curl -u raj:password \
+                    --upload-file /var/lib/jenkins/workspace/Declarative-way-pl/target/maven-web-application.war \
+                    "http://15.207.111.174:8080/manager/text/deploy?path=/maven-web-application&update=true"
+                """
+            }
+        }
+    }
+    
+ 
+post {
+     
+    success {
+        script {
+            notifyBuild(currentBuild.result)
+        }
+    }
+
+    failure {
+        script {
+            notifyBuild(currentBuild.result)
+        }
+    }
+  }
+}
+// Pipeline ending
+
+// Notification method
+def notifyBuild(String buildStatus = 'STARTED') {
+
+    buildStatus = buildStatus ?: 'SUCCESS'
+
+    def colorCode
+
+    def subject = "${buildStatus}: Job '${env.JOB_NAME} [${env.BUILD_NUMBER}]'"
+
+    def summary = "${subject} (${env.BUILD_URL})"
+
+    switch (buildStatus) {
+
+        case 'STARTED':
+            colorCode = '#FFFF00' // Yellow
+            break
+
+        case 'SUCCESS':
+            colorCode = '#278EF5' // Blue
+            break
+
+        default:
+            colorCode = '#FF0000' // Red
+    }
+
+    slackSend(
+        color: colorCode,
+        message: summary,
+        channel: '#devops-team'
+    )
+ }
