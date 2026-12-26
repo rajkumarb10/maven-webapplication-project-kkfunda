@@ -46,6 +46,15 @@ node
 	sh "${mavenHome}/bin/mvn deploy"
 	
 	}
+
+	stage('Approval for Tomcat Deployment) {
+	
+	input( 
+		message: 'Do you want to deploy this build to Tomcat?,
+	
+		ok: 'Deploy'
+	)
+	}
 	    stage('Deploy to Tomcat') 
     {
       
