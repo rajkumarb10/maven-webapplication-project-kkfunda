@@ -49,7 +49,7 @@ pipeline {
             steps {
                 sh """
                     curl -u raj:password \
-                    --upload-file /var/lib/jenkins/workspace/Declarative-way-pl/target/maven-web-application.war \
+                    --upload-file /var/lib/jenkins/workspace/Declarative-pl-github/target/maven-web-application.war \
                     "http://15.207.111.174:8080/manager/text/deploy?path=/maven-web-application&update=true"
                 """
             }
