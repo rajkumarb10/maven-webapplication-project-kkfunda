@@ -2,7 +2,7 @@ node
 {
     //   /var/lib/jenkins/tools/hudson.tasks.Maven_MavenInstallation/Maven-3.10.3/bin
 	// Set Build Name
-    currentBuild.displayName = "java-webapp-#${env.BUILD_NUMBER}"
+    currentBuild.displayName = "#${env.JOB_NAME}-${env.BUILD_NUMBER}"
     def mavenHome=tool name : "Maven-3.10.3"
 	stage ("checkout")
 	
